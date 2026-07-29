@@ -5,7 +5,7 @@ st.set_page_config("Student Management ", page_icon = "👩‍💼")
 
 st.title("Student Management Web Application")
 
-API_URL = "https://fast-api-m1pj.onrender.com"  # Replace with your actual API URL
+API_URL = "https://fast-api-vapr.onrender.com"  # Replace with your actual API URL
 
 with st.sidebar:
     st.subheader("Student Management")
@@ -15,7 +15,7 @@ if option == "View_single_Student":
     st.subheader("View Single Student")
     student_id = st.number_input("Enter Student ID", value=1, step=1, min_value=1, max_value=1000)
     if st.button("Submit"):
-        response = req.get(f"{API_URL}/get_single_student_by_id/{student_id}")
+        response = req.get(f"{API_URL}/get_student/{student_id}")
         if response.status_code == 200:
             st.write(response.json())
         else:
@@ -38,7 +38,7 @@ elif option == "Add_a_Student":
     course = st.text_input("Enter course")
     student_id = st.number_input("Enter student ID", value=1, step=1, min_value=1, max_value=100)
     if st.button("Submit"):
-        response = req.post(f"{API_URL}/add_student", json={"name": name, "course": course, "studentid": student_id})
+        response = req.post(f"{API_URL}/add_student", json={"studentid": student_id,"name": name, "course": course})
         if response.status_code == 200:
             st.success(response.json())
         else:
@@ -51,10 +51,7 @@ elif option == 'Update_a_Student':
     name = st.text_input("enter name :")
     course = st.text_input("enter course")
     if st.button("submit"):
-        response = req.put(f"{API_URL}/update_student_Details_by_id/{student_id}",params={
-        "student_id": student_id,
-        "name": name,
-        "course": course })
+        response = req.put(f"{API_URL}/update_student/{student_id}", params={"studentid": student_id,"name": name, "course": course})
         if response.status_code == 200: 
             st.success(response.json())
         else:
