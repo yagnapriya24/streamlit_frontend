@@ -51,7 +51,10 @@ elif option == 'Update_a_Student':
     name = st.text_input("enter name :")
     course = st.text_input("enter course")
     if st.button("submit"):
-        response = req.put(f"{API_URL}/update_student_Details_by_id/{student_id}", params={"name": name, "course": course, "studentid": student_id})
+        response = req.put(f"{API_URL}/update_student_Details_by_id/{student_id}",params={
+        "student_id": student_id,
+        "name": name,
+        "course": course })
         if response.status_code == 200: 
             st.success(response.json())
         else:
