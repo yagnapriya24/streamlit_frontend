@@ -62,7 +62,7 @@ elif option == 'Delete_a_Student':
     st.subheader("Delete a Student")
     student_id = st.number_input("enter student_id number",value=1,step=1,min_value=1,max_value=100)
     if st.button("submit"):
-            response = req.delete(f"{API_URL}/delete_student_Details_by_id/{student_id}")
+            response = req.delete(f"{API_URL}/delete_student_Details_by_id", params={"student_id": student_id})
             if response.status_code == 200: 
                 st.success(response.json())
             else:
