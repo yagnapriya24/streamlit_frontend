@@ -5,7 +5,7 @@ st.set_page_config("Student Management ", page_icon = "👩‍💼")
 
 st.title("Student Management Web Application")
 
-API_URL = "https://fast-api-m1pj.onrender.com/"  # Replace with your actual API URL
+API_URL = "https://fast-api-m1pj.onrender.com"  # Replace with your actual API URL
 
 with st.sidebar:
     st.subheader("Student Management")
