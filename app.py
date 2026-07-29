@@ -15,7 +15,7 @@ if option == "View_single_Student":
     st.subheader("View Single Student")
     student_id = st.number_input("Enter Student ID", value=1, step=1, min_value=1, max_value=1000)
     if st.button("Submit"):
-        response = req.get(f"{API_URL}/get_student/{student_id}")
+        response = req.get(f"{API_URL}/get_single_student_by_id/{student_id}")
         if response.status_code == 200:
             st.write(response.json())
         else:
